@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوصلة — مساعدك الذكي لاتخاذ القرار</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" role="img" aria-labelledby="logoTitle">
+        <title id="logoTitle">شعار بوصلة</title>
+        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" />
+        <circle cx="24" cy="24" r="2.5" fill="currentColor" />
+        <polygon points="24,9 28,24 24,22 20,24" fill="currentColor" />
+        <polygon points="24,39 28,24 24,26 20,24" fill="currentColor" opacity="0.45" />
+      </svg>
+      <div class="brand-text">
+        <h1 class="brand-title" data-i18n="title">بوصلة</h1>
+        <p class="brand-subtitle" data-i18n="subtitle">مساعدك الذكي لاتخاذ القرار</p>
+      </div>
+    </div>
+    <nav class="header-controls" aria-label="إعدادات الواجهة">
+      <button id="lang-toggle" type="button" class="control-btn" aria-label="تبديل اللغة">
+        <span data-i18n="langToggleLabel">English</span>
+      </button>
+      <button id="theme-toggle" type="button" class="control-btn" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span data-i18n="themeToggleLabel">الوضع الليلي</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="welcome-card">
+      <div class="mascot" aria-hidden="true">
+        <svg viewBox="0 0 96 96" role="img">
+          <circle cx="48" cy="48" r="34" fill="var(--color-accent-soft)" />
+          <circle cx="48" cy="46" r="26" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-width="2.5" />
+          <circle cx="39" cy="43" r="3" fill="var(--color-accent)" />
+          <circle cx="57" cy="43" r="3" fill="var(--color-accent)" />
+          <path d="M38 55 Q48 62 58 55" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" />
+          <polygon points="48,12 53,26 48,23 43,26" fill="var(--color-accent)" />
+        </svg>
+      </div>
+      <h2 class="welcome-greeting" data-i18n="welcomeGreeting">مرحبًا بك 👋</h2>
+      <p class="welcome-desc" data-i18n="welcomeDesc">اكتب قرارك، اختر نوع التحليل، ودعنا نساعدك على رؤية الصورة كاملة.</p>
+    </section>
+
+    <section class="card decision-section" aria-labelledby="decision-heading">
+      <h2 id="decision-heading" class="section-heading" data-i18n="decisionHeading">القرار</h2>
+      <label for="decision-input" class="field-label" data-i18n="decisionLabel">ما القرار الذي تفكر فيه؟</label>
+      <textarea
+        id="decision-input"
+        class="decision-textarea"
+        rows="4"
+        data-i18n-placeholder="decisionPlaceholder"
+        placeholder="مثال: هل أقبل عرض العمل الجديد؟"
+      ></textarea>
+    </section>
+
+    <section class="card analysis-section" aria-labelledby="analysis-heading">
+      <h2 id="analysis-heading" class="section-heading" data-i18n="analysisHeading">نوع التحليل</h2>
+      <div class="analysis-grid" role="group" aria-labelledby="analysis-heading">
+        <button type="button" class="analysis-card" data-analysis-type="compare" aria-pressed="false">
+          <span class="analysis-icon" aria-hidden="true">⚖️</span>
+          <span class="analysis-title" data-i18n="compareTitle">قارن بين خيارات</span>
+          <span class="analysis-desc" data-i18n="compareDesc">قارن بين خيارين أو أكثر بشكل موضوعي</span>
+        </button>
+        <button type="button" class="analysis-card" data-analysis-type="evaluate" aria-pressed="false">
+          <span class="analysis-icon" aria-hidden="true">✅</span>
+          <span class="analysis-title" data-i18n="evaluateTitle">قيّم خيارًا واحدًا</span>
+          <span class="analysis-desc" data-i18n="evaluateDesc">حلّل قرارًا واحدًا بنعم أو لا</span>
+        </button>
+        <button type="button" class="analysis-card" data-analysis-type="prioritize" aria-pressed="false">
+          <span class="analysis-icon" aria-hidden="true">📊</span>
+          <span class="analysis-title" data-i18n="prioritizeTitle">رتّب حسب الأهمية</span>
+          <span class="analysis-desc" data-i18n="prioritizeDesc">رتّب عدة خيارات حسب أولويتك</span>
+        </button>
+        <button type="button" class="analysis-card" data-analysis-type="explore" aria-pressed="false">
+          <span class="analysis-icon" aria-hidden="true">💡</span>
+          <span class="analysis-title" data-i18n="exploreTitle">استكشف أفكارًا</span>
+          <span class="analysis-desc" data-i18n="exploreDesc">احصل على اقتراحات لحلول ممكنة</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card options-section is-hidden" id="options-section" aria-labelledby="options-heading">
+      <h2 id="options-heading" class="section-heading" data-i18n="optionsHeading">الخيارات</h2>
+      <p class="field-hint" id="options-hint" data-i18n="optionsHintCompare">أضف خيارين على الأقل للمقارنة بينهما.</p>
+      <ul class="chip-list" id="options-list" aria-label="الخيارات المضافة"></ul>
+      <div class="add-factor">
+        <label for="option-input" class="sr-only" data-i18n="optionInputLabel">أضف خيارًا</label>
+        <input
+          type="text"
+          id="option-input"
+          maxlength="200"
+          data-i18n-placeholder="optionPlaceholder"
+          placeholder="مثال: الخيار الأول"
+        >
+        <button type="button" id="add-option-btn" class="control-btn" data-i18n="addOptionBtn">+ إضافة خيار</button>
+      </div>
+    </section>
+
+    <section class="card factors-section" aria-labelledby="factors-heading">
+      <h2 id="factors-heading" class="section-heading" data-i18n="factorsHeading">عوامل التردد</h2>
+      <ul class="chip-list" id="factor-list" aria-label="عوامل التردد المضافة"></ul>
+      <div class="add-factor">
+        <label for="factor-input" class="sr-only" data-i18n="factorInputLabel">أضف عامل تردد</label>
+        <input
+          type="text"
+          id="factor-input"
+          maxlength="60"
+          data-i18n-placeholder="factorPlaceholder"
+          placeholder="مثال: الراتب"
+        >
+        <button type="button" id="add-factor-btn" class="control-btn" data-i18n="addFactorBtn">+ إضافة عامل</button>
+      </div>
+    </section>
+
+    <div class="primary-action-wrap">
+      <button type="button" id="analyze-btn" class="primary-btn">
+        <span class="btn-spinner" id="btn-spinner" hidden aria-hidden="true"></span>
+        <span id="analyze-btn-label" data-i18n="analyzeBtn">حلّل القرار</span>
+      </button>
+      <p class="disclaimer" data-i18n="disclaimer">هذا التحليل استشاري فقط، والقرار النهائي يبقى لك.</p>
+      <div class="error-box is-hidden" id="error-box" role="alert"></div>
+    </div>
+
+    <section class="card results-section is-hidden" id="results-section" aria-live="polite" aria-labelledby="results-heading">
+      <div class="results-header">
+        <h2 id="results-heading" class="section-heading" data-i18n="resultsHeading">النتيجة</h2>
+        <span class="mock-badge" id="mock-badge" hidden data-i18n="mockBadge">نتيجة تجريبية (Demo)</span>
+      </div>
+      <p class="results-summary" id="results-summary"></p>
+      <div class="results-list" id="results-list"></div>
+      <p class="results-comparison is-hidden" id="results-comparison"></p>
+      <div class="recommendation-block">
+        <h3 class="results-subheading" data-i18n="recommendationHeading">التوصية</h3>
+        <p id="recommendation-text"></p>
+        <ul id="recommendation-reasons"></ul>
+      </div>
+      <p class="advisory-note" id="advisory-note"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

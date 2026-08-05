@@ -1,0 +1,16 @@
+{
+  "name": "bawsala-backend",
+  "version": "0.1.0",
+  "description": "Backend server for Bawsala — Decision Assistant",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.4.0"
+  }
+}

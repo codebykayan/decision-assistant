@@ -34,6 +34,19 @@ user see the full picture before deciding for themselves.
     interests, remote work possibility).
   - Example flow (without options): user writes a single yes/no decision (e.g. "Should I accept
     this job offer?") and hesitation factors, without listing any alternative options.
+- Four selectable analysis types, chosen by the user before running the analysis:
+  1. **Compare between options** — the existing with-options flow (pros/cons/challenges per
+     option, overall comparison, final recommendation).
+  2. **Evaluate a single option** — the existing without-options flow (pros/cons/challenges of
+     the single decision as stated, final recommendation).
+  3. **Prioritize by importance** — user lists several items (options, tasks, or choices)
+     instead of a single decision; the app ranks them by priority based on the stated
+     hesitation factors, with reasoning for the ranking.
+  4. **Explore ideas/solutions** — user describes a problem or goal without a specific decision
+     or fixed options; the app proposes several possible solutions/options to consider, each
+     with brief pros/cons.
+  - All four types share the same hesitation-factors input and the same evidence-backed
+    recommendation described below.
 - AI-powered analysis (Gemini API):
   - If options are provided: returns, per option, pros, cons, and potential challenges, plus an
     overall comparison and a final recommendation with reasoning.
@@ -43,6 +56,9 @@ user see the full picture before deciding for themselves.
   - The recommendation is backed by supporting evidence: it names which specific hesitation
     factor(s) drove the recommendation, and — when the topic calls for it — includes relevant
     external sources/links (not forced into every result, only when genuinely useful).
+- A compass mascot/illustration as a secondary visual element alongside the compass logo —
+  an original, hand-designed SVG illustration (not a stock or third-party image), to keep the
+  interface lively per the design direction.
 - The interface is not a single-page questionnaire: it's organized into distinct sections
   (decision, options, hesitation factors, result) that the user can navigate freely rather than
   being forced through a fixed step-by-step sequence.
