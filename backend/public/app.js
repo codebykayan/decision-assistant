@@ -424,7 +424,6 @@
         });
       })
       .then(function (result) {
-        console.log('DEBUG /api/analyze response:', result.payload); // TEMP: remove after confirming fix
         if (!result.ok) {
           var message = (result.payload && result.payload.error) || translations[currentLang()].errorGeneric;
           if (result.payload && Array.isArray(result.payload.details) && result.payload.details.length > 0) {
