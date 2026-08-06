@@ -39,16 +39,13 @@
       optionInputLabel: 'أضف خيارًا',
       optionPlaceholder: 'مثال: الخيار الأول',
       addOptionBtn: '+ إضافة خيار',
-      resultsHeading: 'النتيجة',
-      mockBadge: 'نتيجة تجريبية (Demo)',
-      recommendationHeading: 'التوصية',
       analyzingLabel: 'جارٍ التحليل...',
       errorSelectType: 'يرجى اختيار نوع التحليل أولاً.',
       errorDecisionTooShort: 'يرجى كتابة القرار (3 أحرف على الأقل).',
       errorNeedTwoOptions: 'يرجى إضافة خيارين على الأقل لهذا النوع من التحليل.',
       errorGeneric: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
       errorNetwork: 'تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.',
-      noData: 'لا توجد بيانات'
+      previousAnalysesBtn: 'التحليلات السابقة'
     },
     en: {
       title: 'Bawsala',
@@ -84,20 +81,26 @@
       optionInputLabel: 'Add an option',
       optionPlaceholder: 'e.g. First option',
       addOptionBtn: '+ Add option',
-      resultsHeading: 'Result',
-      mockBadge: 'Demo result',
-      recommendationHeading: 'Recommendation',
       analyzingLabel: 'Analyzing...',
       errorSelectType: 'Please select an analysis type first.',
       errorDecisionTooShort: 'Please write the decision (at least 3 characters).',
       errorNeedTwoOptions: 'Please add at least two options for this analysis type.',
       errorGeneric: 'Something went wrong. Please try again.',
       errorNetwork: 'Could not reach the server. Check your connection and try again.',
-      noData: 'No data available'
+      previousAnalysesBtn: 'Previous analyses'
     }
   };
 
   var MULTI_ITEM_TYPES = ['compare', 'prioritize'];
+
+  // Maps the UI's internal analysis-type values (from data-analysis-type) to the
+  // API's wire enum, which uses "single" instead of "evaluate".
+  var ANALYSIS_TYPE_WIRE_VALUES = {
+    compare: 'compare',
+    evaluate: 'single',
+    prioritize: 'prioritize',
+    explore: 'explore'
+  };
 
   var langToggleBtn = document.getElementById('lang-toggle');
   var themeToggleBtn = document.getElementById('theme-toggle');
@@ -121,14 +124,9 @@
   var btnSpinner = document.getElementById('btn-spinner');
   var errorBox = document.getElementById('error-box');
 
-  var resultsSection = document.getElementById('results-section');
-  var mockBadge = document.getElementById('mock-badge');
-  var resultsSummary = document.getElementById('results-summary');
-  var resultsList = document.getElementById('results-list');
-  var resultsComparison = document.getElementById('results-comparison');
-  var recommendationText = document.getElementById('recommendation-text');
-  var recommendationReasons = document.getElementById('recommendation-reasons');
-  var advisoryNote = document.getElementById('advisory-note');
+  var STORAGE_RESULT_KEY = 'bawsala-last-result';
+  var STORAGE_HISTORY_KEY = 'bawsala-analysis-history';
+  var HISTORY_MAX = 20;
 
   var selectedAnalysisType = null;
 
@@ -287,97 +285,44 @@
     errorBox.classList.add('is-hidden');
   }
 
-  function clearResults() {
-    resultsList.textContent = '';
-    recommendationReasons.textContent = '';
-    resultsSection.classList.add('is-hidden');
+  function readHistory() {
+    try {
+      var raw = localStorage.getItem(STORAGE_HISTORY_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
   }
 
-  function appendResultItem(item) {
-    var card = document.createElement('div');
-    card.className = 'result-item';
-
-    var title = document.createElement('h3');
-    title.className = 'result-item-title';
-    title.textContent = (item && item.option) ? item.option : translations[currentLang()].noData;
-    card.appendChild(title);
-
-    if (typeof item.rank === 'number') {
-      var rankEl = document.createElement('p');
-      rankEl.className = 'result-item-rank';
-      rankEl.textContent = '#' + item.rank;
-      card.appendChild(rankEl);
+  function saveHistoryEntry(input, result) {
+    var entry = {
+      id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8),
+      decision: input.decision,
+      analysisType: result.analysisType,
+      language: input.language,
+      isMock: !!result.isMock,
+      savedAt: new Date().toISOString(),
+      input: input,
+      result: result
+    };
+    var history = readHistory();
+    history.unshift(entry);
+    try {
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history.slice(0, HISTORY_MAX)));
+    } catch (e) {
+      // storage unavailable or full: skip saving history rather than breaking the flow
     }
-
-    if (item.reasoning) {
-      var reasoningEl = document.createElement('p');
-      reasoningEl.textContent = item.reasoning;
-      card.appendChild(reasoningEl);
-    }
-
-    ['pros', 'cons', 'challenges'].forEach(function (key) {
-      if (Array.isArray(item[key]) && item[key].length > 0) {
-        var listEl = document.createElement('ul');
-        listEl.className = 'result-item-' + key;
-        item[key].forEach(function (text) {
-          var li = document.createElement('li');
-          li.textContent = text;
-          listEl.appendChild(li);
-        });
-        card.appendChild(listEl);
-      }
-    });
-
-    resultsList.appendChild(card);
   }
 
-  function renderResult(result) {
-    var lang = currentLang();
-    var fallback = translations[lang].noData;
-    var data = result || {};
-
-    resultsSummary.textContent = data.summary ? data.summary : fallback;
-
-    resultsList.textContent = '';
-    var items = Array.isArray(data.results) ? data.results : [];
-    if (items.length > 0) {
-      items.forEach(appendResultItem);
-    } else {
-      var emptyItem = document.createElement('p');
-      emptyItem.textContent = fallback;
-      resultsList.appendChild(emptyItem);
+  function saveResultAndRedirect(input, result) {
+    try {
+      sessionStorage.setItem(STORAGE_RESULT_KEY, JSON.stringify({ input: input, result: result }));
+    } catch (e) {
+      // sessionStorage unavailable: still proceed, result.html will show the empty state
     }
-
-    if (data.comparison) {
-      resultsComparison.textContent = data.comparison;
-      resultsComparison.classList.remove('is-hidden');
-    } else {
-      resultsComparison.textContent = '';
-      resultsComparison.classList.add('is-hidden');
-    }
-
-    var recommendation = data.recommendation || {};
-    recommendationText.textContent = recommendation.text ? recommendation.text : fallback;
-
-    recommendationReasons.textContent = '';
-    var reasons = Array.isArray(recommendation.reasons) ? recommendation.reasons : [];
-    if (reasons.length > 0) {
-      reasons.forEach(function (reason) {
-        var li = document.createElement('li');
-        li.textContent = reason;
-        recommendationReasons.appendChild(li);
-      });
-    } else {
-      var emptyReason = document.createElement('li');
-      emptyReason.textContent = fallback;
-      recommendationReasons.appendChild(emptyReason);
-    }
-
-    advisoryNote.textContent = data.advisoryNote ? data.advisoryNote : fallback;
-    mockBadge.hidden = !data.isMock;
-
-    resultsSection.classList.remove('is-hidden');
-    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    saveHistoryEntry(input, result);
+    window.location.href = 'result.html';
   }
 
   function handleAnalyzeClick() {
@@ -404,19 +349,20 @@
 
     var factors = collectChipValues(factorList);
 
+    var input = {
+      analysisType: ANALYSIS_TYPE_WIRE_VALUES[selectedAnalysisType] || selectedAnalysisType,
+      decision: decision,
+      options: options,
+      factors: factors,
+      language: lang
+    };
+
     setLoading(true);
-    clearResults();
 
     fetch('/api/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        analysisType: selectedAnalysisType,
-        decision: decision,
-        options: options,
-        factors: factors,
-        language: lang
-      })
+      body: JSON.stringify(input)
     })
       .then(function (response) {
         return response.json().then(function (payload) {
@@ -430,14 +376,13 @@
             message = message + ' ' + result.payload.details.join(' ');
           }
           showError(message);
+          setLoading(false);
           return;
         }
-        renderResult(result.payload);
+        saveResultAndRedirect(input, result.payload);
       })
       .catch(function () {
         showError(translations[currentLang()].errorNetwork);
-      })
-      .then(function () {
         setLoading(false);
       });
   }

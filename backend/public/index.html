@@ -29,6 +29,7 @@
         <span class="theme-icon" aria-hidden="true">🌙</span>
         <span data-i18n="themeToggleLabel">الوضع الليلي</span>
       </button>
+      <a href="history.html" id="history-link" class="control-btn" data-i18n="previousAnalysesBtn">التحليلات السابقة</a>
     </nav>
   </header>
 
@@ -127,22 +128,6 @@
       <p class="disclaimer" data-i18n="disclaimer">هذا التحليل استشاري فقط، والقرار النهائي يبقى لك.</p>
       <div class="error-box is-hidden" id="error-box" role="alert"></div>
     </div>
-
-    <section class="card results-section is-hidden" id="results-section" aria-live="polite" aria-labelledby="results-heading">
-      <div class="results-header">
-        <h2 id="results-heading" class="section-heading" data-i18n="resultsHeading">النتيجة</h2>
-        <span class="mock-badge" id="mock-badge" hidden data-i18n="mockBadge">نتيجة تجريبية (Demo)</span>
-      </div>
-      <p class="results-summary" id="results-summary"></p>
-      <div class="results-list" id="results-list"></div>
-      <p class="results-comparison is-hidden" id="results-comparison"></p>
-      <div class="recommendation-block">
-        <h3 class="results-subheading" data-i18n="recommendationHeading">التوصية</h3>
-        <p id="recommendation-text"></p>
-        <ul id="recommendation-reasons"></ul>
-      </div>
-      <p class="advisory-note" id="advisory-note"></p>
-    </section>
   </main>
 
   <script src="app.js"></script>

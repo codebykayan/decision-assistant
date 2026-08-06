@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوصلة — النتيجة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" role="img" aria-labelledby="logoTitle">
+        <title id="logoTitle">شعار بوصلة</title>
+        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" />
+        <circle cx="24" cy="24" r="2.5" fill="currentColor" />
+        <polygon points="24,9 28,24 24,22 20,24" fill="currentColor" />
+        <polygon points="24,39 28,24 24,26 20,24" fill="currentColor" opacity="0.45" />
+      </svg>
+      <div class="brand-text">
+        <h1 class="brand-title" data-i18n="title">بوصلة</h1>
+        <p class="brand-subtitle" data-i18n="subtitle">مساعدك الذكي لاتخاذ القرار</p>
+      </div>
+    </div>
+    <nav class="header-controls" aria-label="إعدادات الواجهة">
+      <button id="lang-toggle" type="button" class="control-btn" aria-label="تبديل اللغة">
+        <span data-i18n="langToggleLabel">English</span>
+      </button>
+      <button id="theme-toggle" type="button" class="control-btn" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span data-i18n="themeToggleLabel">الوضع الليلي</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="card results-section is-hidden" id="results-section" aria-live="polite" aria-labelledby="results-heading">
+      <div class="results-header">
+        <h2 id="results-heading" class="section-heading" data-i18n="resultsHeading">النتيجة</h2>
+        <span class="mock-badge" id="mock-badge" hidden data-i18n="mockBadge">نتيجة تجريبية</span>
+      </div>
+      <p class="field-label" data-i18n="decisionHeading">القرار</p>
+      <p class="results-decision" id="results-decision"></p>
+      <p class="results-summary" id="results-summary"></p>
+      <div class="results-list" id="results-list"></div>
+      <p class="results-comparison is-hidden" id="results-comparison"></p>
+      <div class="recommendation-block">
+        <h3 class="results-subheading" data-i18n="recommendationHeading">التوصية</h3>
+        <p id="recommendation-text"></p>
+        <ul id="recommendation-reasons"></ul>
+      </div>
+      <p class="advisory-note" id="advisory-note"></p>
+    </section>
+
+    <section class="card empty-state is-hidden" id="empty-state">
+      <p data-i18n="emptyResultText">لا توجد نتيجة محفوظة لعرضها. جرّب إجراء تحليل جديد.</p>
+    </section>
+
+    <div class="result-actions">
+      <button type="button" id="back-home-btn" class="control-btn" data-i18n="backHomeBtn">العودة للرئيسية</button>
+      <button type="button" id="new-analysis-btn" class="primary-btn" data-i18n="newAnalysisBtn">تحليل جديد</button>
+      <button type="button" id="history-btn" class="control-btn" data-i18n="previousAnalysesBtn">التحليلات السابقة</button>
+    </div>
+  </main>
+
+  <script src="result.js"></script>
+</body>
+</html>

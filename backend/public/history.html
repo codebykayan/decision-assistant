@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوصلة — التحليلات السابقة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" role="img" aria-labelledby="logoTitle">
+        <title id="logoTitle">شعار بوصلة</title>
+        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" />
+        <circle cx="24" cy="24" r="2.5" fill="currentColor" />
+        <polygon points="24,9 28,24 24,22 20,24" fill="currentColor" />
+        <polygon points="24,39 28,24 24,26 20,24" fill="currentColor" opacity="0.45" />
+      </svg>
+      <div class="brand-text">
+        <h1 class="brand-title" data-i18n="title">بوصلة</h1>
+        <p class="brand-subtitle" data-i18n="subtitle">مساعدك الذكي لاتخاذ القرار</p>
+      </div>
+    </div>
+    <nav class="header-controls" aria-label="إعدادات الواجهة">
+      <button id="lang-toggle" type="button" class="control-btn" aria-label="تبديل اللغة">
+        <span data-i18n="langToggleLabel">English</span>
+      </button>
+      <button id="theme-toggle" type="button" class="control-btn" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span data-i18n="themeToggleLabel">الوضع الليلي</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="card history-section" aria-labelledby="history-heading">
+      <div class="results-header">
+        <h2 id="history-heading" class="section-heading" data-i18n="historyHeading">التحليلات السابقة</h2>
+        <button type="button" id="clear-all-btn" class="control-btn" data-i18n="clearAllBtn">حذف الكل</button>
+      </div>
+      <p class="field-hint is-hidden" id="history-empty" data-i18n="historyEmpty">لا توجد تحليلات محفوظة بعد.</p>
+      <ul class="history-list" id="history-list" aria-label="سجل التحليلات"></ul>
+    </section>
+
+    <div class="result-actions">
+      <button type="button" id="back-home-btn" class="control-btn" data-i18n="backHomeBtn">العودة للرئيسية</button>
+    </div>
+  </main>
+
+  <script src="history.js"></script>
+</body>
+</html>
