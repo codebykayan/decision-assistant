@@ -9,37 +9,56 @@
     ar: {
       title: 'بوصلة',
       subtitle: 'مساعدك الذكي لاتخاذ القرار',
-      langToggleLabel: 'English',
+      langToggleLabel: 'EN',
       themeToggleLabelDark: 'الوضع الليلي',
       themeToggleLabelLight: 'الوضع النهاري',
       pageTitle: 'بوصلة — النتيجة',
+      crumbHome: 'الرئيسية',
+      crumbResult: 'النتيجة',
       decisionHeading: 'القرار',
       resultsHeading: 'النتيجة',
       mockBadge: 'نتيجة تجريبية',
       recommendationHeading: 'التوصية',
-      backHomeBtn: 'العودة للرئيسية',
-      newAnalysisBtn: 'تحليل جديد',
-      previousAnalysesBtn: 'التحليلات السابقة',
       emptyResultText: 'لا توجد نتيجة محفوظة لعرضها. جرّب إجراء تحليل جديد.',
-      noData: 'لا توجد بيانات'
+      noData: 'لا توجد بيانات',
+      navSources: 'الأدلة والمصادر',
+      navHistory: 'التحليلات السابقة',
+      navNew: 'تحليل جديد',
+      compareTitle: 'قارن بين خيارات',
+      evaluateTitle: 'قيّم خيارًا واحدًا',
+      prioritizeTitle: 'رتّب حسب الأهمية',
+      exploreTitle: 'استكشف أفكارًا'
     },
     en: {
       title: 'Bawsala',
       subtitle: 'Your smart decision-making assistant',
-      langToggleLabel: 'العربية',
+      langToggleLabel: 'AR',
       themeToggleLabelDark: 'Dark mode',
       themeToggleLabelLight: 'Light mode',
       pageTitle: 'Bawsala — Result',
+      crumbHome: 'Home',
+      crumbResult: 'Result',
       decisionHeading: 'Decision',
       resultsHeading: 'Result',
       mockBadge: 'Demo result',
       recommendationHeading: 'Recommendation',
-      backHomeBtn: 'Back to home',
-      newAnalysisBtn: 'New analysis',
-      previousAnalysesBtn: 'Previous analyses',
       emptyResultText: 'No saved result to show. Try running a new analysis.',
-      noData: 'No data available'
+      noData: 'No data available',
+      navSources: 'Recommendation basis',
+      navHistory: 'Previous analyses',
+      navNew: 'New analysis',
+      compareTitle: 'Compare options',
+      evaluateTitle: 'Evaluate one option',
+      prioritizeTitle: 'Prioritize',
+      exploreTitle: 'Explore ideas'
     }
+  };
+
+  var ANALYSIS_TYPE_LABEL_KEYS = {
+    compare: 'compareTitle',
+    single: 'evaluateTitle',
+    prioritize: 'prioritizeTitle',
+    explore: 'exploreTitle'
   };
 
   var langToggleBtn = document.getElementById('lang-toggle');
@@ -49,6 +68,7 @@
 
   var resultsSection = document.getElementById('results-section');
   var emptyState = document.getElementById('empty-state');
+  var typeBadge = document.getElementById('type-badge');
   var mockBadge = document.getElementById('mock-badge');
   var resultsDecision = document.getElementById('results-decision');
   var resultsSummary = document.getElementById('results-summary');
@@ -57,10 +77,6 @@
   var recommendationText = document.getElementById('recommendation-text');
   var recommendationReasons = document.getElementById('recommendation-reasons');
   var advisoryNote = document.getElementById('advisory-note');
-
-  var backHomeBtn = document.getElementById('back-home-btn');
-  var newAnalysisBtn = document.getElementById('new-analysis-btn');
-  var historyBtn = document.getElementById('history-btn');
 
   function getStoredLang() {
     var stored = localStorage.getItem(STORAGE_LANG_KEY);
@@ -198,6 +214,16 @@
     var input = stored.input;
     var data = stored.result;
 
+    var dict = translations[lang];
+    var typeKey = ANALYSIS_TYPE_LABEL_KEYS[data.analysisType] || ANALYSIS_TYPE_LABEL_KEYS[input.analysisType];
+    if (typeKey) {
+      typeBadge.textContent = dict[typeKey];
+      typeBadge.hidden = false;
+    } else {
+      typeBadge.textContent = '';
+      typeBadge.hidden = true;
+    }
+
     resultsDecision.textContent = (typeof input.decision === 'string' && input.decision) ? input.decision : fallback;
     resultsSummary.textContent = data.summary ? data.summary : fallback;
 
@@ -247,18 +273,6 @@
     resultsSection.classList.add('is-hidden');
     emptyState.classList.remove('is-hidden');
   }
-
-  backHomeBtn.addEventListener('click', function () {
-    window.location.href = 'index.html';
-  });
-
-  newAnalysisBtn.addEventListener('click', function () {
-    window.location.href = 'index.html';
-  });
-
-  historyBtn.addEventListener('click', function () {
-    window.location.href = 'history.html';
-  });
 
   applyTheme(getStoredTheme());
   applyLanguage(getStoredLang());

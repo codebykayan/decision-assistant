@@ -8,10 +8,11 @@
     ar: {
       title: 'بوصلة',
       subtitle: 'مساعدك الذكي لاتخاذ القرار',
-      langToggleLabel: 'English',
+      langToggleLabel: 'EN',
       themeToggleLabelDark: 'الوضع الليلي',
       themeToggleLabelLight: 'الوضع النهاري',
       pageTitle: 'بوصلة — مساعدك الذكي لاتخاذ القرار',
+      crumbHome: 'الرئيسية',
       welcomeGreeting: 'مرحبًا بك 👋',
       welcomeDesc: 'اكتب قرارك، اختر نوع التحليل، ودعنا نساعدك على رؤية الصورة كاملة.',
       decisionHeading: 'القرار',
@@ -45,15 +46,24 @@
       errorNeedTwoOptions: 'يرجى إضافة خيارين على الأقل لهذا النوع من التحليل.',
       errorGeneric: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
       errorNetwork: 'تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.',
-      previousAnalysesBtn: 'التحليلات السابقة'
+      navHistory: 'التحليلات السابقة',
+      navNew: 'تحليل جديد',
+      featureBalancedTitle: 'تحليل متوازن',
+      featureBalancedDesc: 'يقارن الذكاء الاصطناعي كل خيار بموضوعية.',
+      featureSmartTitle: 'توصية ذكية',
+      featureSmartDesc: 'توصيات مبنية على عوامل التردد الخاصة بك.',
+      featurePrivacyTitle: 'خصوصية أولاً',
+      featurePrivacyDesc: 'بياناتك تبقى محفوظة محليًا في متصفحك فقط.',
+      viewHistoryPrompt: 'لديك تحليلات سابقة؟ عرض السجل'
     },
     en: {
       title: 'Bawsala',
       subtitle: 'Your smart decision-making assistant',
-      langToggleLabel: 'العربية',
+      langToggleLabel: 'AR',
       themeToggleLabelDark: 'Dark mode',
       themeToggleLabelLight: 'Light mode',
       pageTitle: 'Bawsala — Your smart decision-making assistant',
+      crumbHome: 'Home',
       welcomeGreeting: 'Welcome 👋',
       welcomeDesc: 'Write your decision, pick an analysis type, and let us help you see the full picture.',
       decisionHeading: 'Decision',
@@ -87,7 +97,15 @@
       errorNeedTwoOptions: 'Please add at least two options for this analysis type.',
       errorGeneric: 'Something went wrong. Please try again.',
       errorNetwork: 'Could not reach the server. Check your connection and try again.',
-      previousAnalysesBtn: 'Previous analyses'
+      navHistory: 'Previous analyses',
+      navNew: 'New analysis',
+      featureBalancedTitle: 'Balanced analysis',
+      featureBalancedDesc: 'AI compares every option objectively.',
+      featureSmartTitle: 'Smart recommendation',
+      featureSmartDesc: 'Recommendations are based on your hesitation factors.',
+      featurePrivacyTitle: 'Privacy first',
+      featurePrivacyDesc: 'Your data stays saved locally in your browser only.',
+      viewHistoryPrompt: 'Have previous analyses? View history'
     }
   };
 

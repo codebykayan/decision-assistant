@@ -22,32 +22,50 @@
       </div>
     </div>
     <nav class="header-controls" aria-label="إعدادات الواجهة">
-      <button id="lang-toggle" type="button" class="control-btn" aria-label="تبديل اللغة">
-        <span data-i18n="langToggleLabel">English</span>
+      <a href="/" class="btn-nav-primary">
+        <span aria-hidden="true">＋</span>
+        <span data-i18n="navNew">تحليل جديد</span>
+      </a>
+      <a href="history.html" class="control-btn">
+        <span data-i18n="navHistory">التحليلات السابقة</span>
+      </a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <button id="lang-toggle" type="button" class="btn-icon" aria-label="تبديل اللغة">
+        <span data-i18n="langToggleLabel">EN</span>
       </button>
-      <button id="theme-toggle" type="button" class="control-btn" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
+      <button id="theme-toggle" type="button" class="btn-icon" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
         <span class="theme-icon" aria-hidden="true">🌙</span>
-        <span data-i18n="themeToggleLabel">الوضع الليلي</span>
+        <span class="sr-only" data-i18n="themeToggleLabel">الوضع الليلي</span>
       </button>
     </nav>
   </header>
 
+  <nav class="breadcrumb" aria-label="مسار التنقل">
+    <a href="/" class="breadcrumb-link" data-i18n="crumbHome">الرئيسية</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <span class="breadcrumb-current" aria-current="page" data-i18n="crumbResult">النتيجة</span>
+  </nav>
+
   <main class="page">
     <section class="card results-section is-hidden" id="results-section" aria-live="polite" aria-labelledby="results-heading">
       <div class="results-header">
-        <h2 id="results-heading" class="section-heading" data-i18n="resultsHeading">النتيجة</h2>
-        <span class="mock-badge" id="mock-badge" hidden data-i18n="mockBadge">نتيجة تجريبية</span>
+        <div class="result-actions-row">
+          <span class="badge" id="type-badge" hidden></span>
+          <span class="mock-badge" id="mock-badge" hidden data-i18n="mockBadge">نتيجة تجريبية</span>
+        </div>
+        <a href="sources.html" class="control-btn" data-i18n="navSources">الأدلة والمصادر</a>
       </div>
+      <h2 id="results-heading" class="section-heading" data-i18n="resultsHeading">النتيجة</h2>
       <p class="field-label" data-i18n="decisionHeading">القرار</p>
       <p class="results-decision" id="results-decision"></p>
       <p class="results-summary" id="results-summary"></p>
-      <div class="results-list" id="results-list"></div>
-      <p class="results-comparison is-hidden" id="results-comparison"></p>
       <div class="recommendation-block">
         <h3 class="results-subheading" data-i18n="recommendationHeading">التوصية</h3>
         <p id="recommendation-text"></p>
         <ul id="recommendation-reasons"></ul>
       </div>
+      <div class="results-list" id="results-list"></div>
+      <p class="results-comparison is-hidden" id="results-comparison"></p>
       <p class="advisory-note" id="advisory-note"></p>
     </section>
 
@@ -55,11 +73,6 @@
       <p data-i18n="emptyResultText">لا توجد نتيجة محفوظة لعرضها. جرّب إجراء تحليل جديد.</p>
     </section>
 
-    <div class="result-actions">
-      <button type="button" id="back-home-btn" class="control-btn" data-i18n="backHomeBtn">العودة للرئيسية</button>
-      <button type="button" id="new-analysis-btn" class="primary-btn" data-i18n="newAnalysisBtn">تحليل جديد</button>
-      <button type="button" id="history-btn" class="control-btn" data-i18n="previousAnalysesBtn">التحليلات السابقة</button>
-    </div>
   </main>
 
   <script src="result.js"></script>

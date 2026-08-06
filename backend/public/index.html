@@ -22,20 +22,36 @@
       </div>
     </div>
     <nav class="header-controls" aria-label="إعدادات الواجهة">
-      <button id="lang-toggle" type="button" class="control-btn" aria-label="تبديل اللغة">
-        <span data-i18n="langToggleLabel">English</span>
+      <a href="/" class="btn-nav-primary">
+        <span aria-hidden="true">＋</span>
+        <span data-i18n="navNew">تحليل جديد</span>
+      </a>
+      <a href="history.html" class="control-btn">
+        <span data-i18n="navHistory">التحليلات السابقة</span>
+      </a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <button id="lang-toggle" type="button" class="btn-icon" aria-label="تبديل اللغة">
+        <span data-i18n="langToggleLabel">EN</span>
       </button>
-      <button id="theme-toggle" type="button" class="control-btn" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
+      <button id="theme-toggle" type="button" class="btn-icon" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
         <span class="theme-icon" aria-hidden="true">🌙</span>
-        <span data-i18n="themeToggleLabel">الوضع الليلي</span>
+        <span class="sr-only" data-i18n="themeToggleLabel">الوضع الليلي</span>
       </button>
-      <a href="history.html" id="history-link" class="control-btn" data-i18n="previousAnalysesBtn">التحليلات السابقة</a>
     </nav>
   </header>
 
+  <nav class="breadcrumb" aria-label="مسار التنقل">
+    <span class="breadcrumb-current" aria-current="page" data-i18n="crumbHome">الرئيسية</span>
+  </nav>
+
   <main class="page">
-    <section class="welcome-card">
-      <div class="mascot" aria-hidden="true">
+    <section class="card hero-card">
+      <div class="hero-text">
+        <span class="hero-kicker" data-i18n="welcomeGreeting">مرحبًا بك 👋</span>
+        <h1 class="hero-title" data-i18n="subtitle">مساعدك الذكي لاتخاذ القرار</h1>
+        <p class="hero-desc" data-i18n="welcomeDesc">اكتب قرارك، اختر نوع التحليل، ودعنا نساعدك على رؤية الصورة كاملة.</p>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
         <svg viewBox="0 0 96 96" role="img">
           <circle cx="48" cy="48" r="34" fill="var(--color-accent-soft)" />
           <circle cx="48" cy="46" r="26" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-width="2.5" />
@@ -45,8 +61,6 @@
           <polygon points="48,12 53,26 48,23 43,26" fill="var(--color-accent)" />
         </svg>
       </div>
-      <h2 class="welcome-greeting" data-i18n="welcomeGreeting">مرحبًا بك 👋</h2>
-      <p class="welcome-desc" data-i18n="welcomeDesc">اكتب قرارك، اختر نوع التحليل، ودعنا نساعدك على رؤية الصورة كاملة.</p>
     </section>
 
     <section class="card decision-section" aria-labelledby="decision-heading">
@@ -128,6 +142,29 @@
       <p class="disclaimer" data-i18n="disclaimer">هذا التحليل استشاري فقط، والقرار النهائي يبقى لك.</p>
       <div class="error-box is-hidden" id="error-box" role="alert"></div>
     </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-emoji" aria-hidden="true">⚖️</span>
+        <span class="feature-title" data-i18n="featureBalancedTitle">تحليل متوازن</span>
+        <span class="feature-desc" data-i18n="featureBalancedDesc">يقارن الذكاء الاصطناعي كل خيار بموضوعية.</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-emoji" aria-hidden="true">🧠</span>
+        <span class="feature-title" data-i18n="featureSmartTitle">توصية ذكية</span>
+        <span class="feature-desc" data-i18n="featureSmartDesc">توصيات مبنية على عوامل التردد الخاصة بك.</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-emoji" aria-hidden="true">🔒</span>
+        <span class="feature-title" data-i18n="featurePrivacyTitle">خصوصية أولاً</span>
+        <span class="feature-desc" data-i18n="featurePrivacyDesc">بياناتك تبقى محفوظة محليًا في متصفحك فقط.</span>
+      </div>
+    </div>
+
+    <a href="history.html" class="inline-link-row">
+      <span data-i18n="viewHistoryPrompt">لديك تحليلات سابقة؟ عرض السجل</span>
+      <span aria-hidden="true">›</span>
+    </a>
   </main>
 
   <script src="app.js"></script>
