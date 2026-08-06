@@ -22,36 +22,36 @@
       </div>
     </div>
     <nav class="header-controls" aria-label="إعدادات الواجهة">
-      <button id="lang-toggle" type="button" class="control-btn" aria-label="تبديل اللغة">
-        <span data-i18n="langToggleLabel">English</span>
+      <a href="/" class="btn-nav-primary">
+        <span aria-hidden="true">＋</span>
+        <span data-i18n="navNew">تحليل جديد</span>
+      </a>
+      <a href="history.html" class="control-btn">
+        <span data-i18n="navHistory">التحليلات السابقة</span>
+      </a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <button id="lang-toggle" type="button" class="btn-icon" aria-label="تبديل اللغة">
+        <span data-i18n="langToggleLabel">EN</span>
       </button>
-      <button id="theme-toggle" type="button" class="control-btn" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
+      <button id="theme-toggle" type="button" class="btn-icon" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
         <span class="theme-icon" aria-hidden="true">🌙</span>
-        <span data-i18n="themeToggleLabel">الوضع الليلي</span>
+        <span class="sr-only" data-i18n="themeToggleLabel">الوضع الليلي</span>
       </button>
     </nav>
   </header>
 
-  <nav class="app-nav" aria-label="التنقل بين الصفحات">
-    <a href="result.html" class="app-nav-item">
-      <span class="app-nav-icon" aria-hidden="true">📄</span>
-      <span class="app-nav-label" data-i18n="navResult">النتيجة</span>
-    </a>
-    <a href="sources.html" class="app-nav-item">
-      <span class="app-nav-icon" aria-hidden="true">🔍</span>
-      <span class="app-nav-label" data-i18n="navSources">الأدلة والمصادر</span>
-    </a>
-    <a href="history.html" class="app-nav-item" aria-current="page">
-      <span class="app-nav-icon" aria-hidden="true">🕘</span>
-      <span class="app-nav-label" data-i18n="navHistory">التحليلات السابقة</span>
-    </a>
-    <a href="/" class="app-nav-item">
-      <span class="app-nav-icon" aria-hidden="true">➕</span>
-      <span class="app-nav-label" data-i18n="navNew">تحليل جديد</span>
-    </a>
+  <nav class="breadcrumb" aria-label="مسار التنقل">
+    <a href="/" class="breadcrumb-link" data-i18n="crumbHome">الرئيسية</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <span class="breadcrumb-current" aria-current="page" data-i18n="crumbHistory">التحليلات السابقة</span>
   </nav>
 
   <main class="page">
+    <a href="/" class="new-analysis-callout">
+      <span aria-hidden="true">＋</span>
+      <span data-i18n="startNewFromHistory">بدء تحليل جديد</span>
+    </a>
+
     <section class="card history-section" aria-labelledby="history-heading">
       <div class="results-header">
         <h2 id="history-heading" class="section-heading" data-i18n="historyHeading">التحليلات السابقة</h2>

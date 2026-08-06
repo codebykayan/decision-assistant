@@ -9,39 +9,56 @@
     ar: {
       title: 'بوصلة',
       subtitle: 'مساعدك الذكي لاتخاذ القرار',
-      langToggleLabel: 'English',
+      langToggleLabel: 'EN',
       themeToggleLabelDark: 'الوضع الليلي',
       themeToggleLabelLight: 'الوضع النهاري',
       pageTitle: 'بوصلة — النتيجة',
+      crumbHome: 'الرئيسية',
+      crumbResult: 'النتيجة',
       decisionHeading: 'القرار',
       resultsHeading: 'النتيجة',
       mockBadge: 'نتيجة تجريبية',
       recommendationHeading: 'التوصية',
       emptyResultText: 'لا توجد نتيجة محفوظة لعرضها. جرّب إجراء تحليل جديد.',
       noData: 'لا توجد بيانات',
-      navResult: 'النتيجة',
       navSources: 'الأدلة والمصادر',
       navHistory: 'التحليلات السابقة',
-      navNew: 'تحليل جديد'
+      navNew: 'تحليل جديد',
+      compareTitle: 'قارن بين خيارات',
+      evaluateTitle: 'قيّم خيارًا واحدًا',
+      prioritizeTitle: 'رتّب حسب الأهمية',
+      exploreTitle: 'استكشف أفكارًا'
     },
     en: {
       title: 'Bawsala',
       subtitle: 'Your smart decision-making assistant',
-      langToggleLabel: 'العربية',
+      langToggleLabel: 'AR',
       themeToggleLabelDark: 'Dark mode',
       themeToggleLabelLight: 'Light mode',
       pageTitle: 'Bawsala — Result',
+      crumbHome: 'Home',
+      crumbResult: 'Result',
       decisionHeading: 'Decision',
       resultsHeading: 'Result',
       mockBadge: 'Demo result',
       recommendationHeading: 'Recommendation',
       emptyResultText: 'No saved result to show. Try running a new analysis.',
       noData: 'No data available',
-      navResult: 'Result',
       navSources: 'Recommendation basis',
       navHistory: 'Previous analyses',
-      navNew: 'New analysis'
+      navNew: 'New analysis',
+      compareTitle: 'Compare options',
+      evaluateTitle: 'Evaluate one option',
+      prioritizeTitle: 'Prioritize',
+      exploreTitle: 'Explore ideas'
     }
+  };
+
+  var ANALYSIS_TYPE_LABEL_KEYS = {
+    compare: 'compareTitle',
+    single: 'evaluateTitle',
+    prioritize: 'prioritizeTitle',
+    explore: 'exploreTitle'
   };
 
   var langToggleBtn = document.getElementById('lang-toggle');
@@ -51,6 +68,7 @@
 
   var resultsSection = document.getElementById('results-section');
   var emptyState = document.getElementById('empty-state');
+  var typeBadge = document.getElementById('type-badge');
   var mockBadge = document.getElementById('mock-badge');
   var resultsDecision = document.getElementById('results-decision');
   var resultsSummary = document.getElementById('results-summary');
@@ -195,6 +213,16 @@
     var fallback = translations[lang].noData;
     var input = stored.input;
     var data = stored.result;
+
+    var dict = translations[lang];
+    var typeKey = ANALYSIS_TYPE_LABEL_KEYS[data.analysisType] || ANALYSIS_TYPE_LABEL_KEYS[input.analysisType];
+    if (typeKey) {
+      typeBadge.textContent = dict[typeKey];
+      typeBadge.hidden = false;
+    } else {
+      typeBadge.textContent = '';
+      typeBadge.hidden = true;
+    }
 
     resultsDecision.textContent = (typeof input.decision === 'string' && input.decision) ? input.decision : fallback;
     resultsSummary.textContent = data.summary ? data.summary : fallback;

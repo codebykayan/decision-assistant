@@ -9,10 +9,14 @@
     ar: {
       title: 'بوصلة',
       subtitle: 'مساعدك الذكي لاتخاذ القرار',
-      langToggleLabel: 'English',
+      langToggleLabel: 'EN',
       themeToggleLabelDark: 'الوضع الليلي',
       themeToggleLabelLight: 'الوضع النهاري',
       pageTitle: 'بوصلة — الأدلة والمصادر',
+      crumbHome: 'الرئيسية',
+      crumbResult: 'النتيجة',
+      crumbSources: 'الأدلة والمصادر',
+      backResultBtn: 'العودة إلى النتيجة',
       sourcesHeading: 'الأدلة والمصادر',
       sourcesExplanation: 'توضح هذه الصفحة الأسباب والعوامل التي استند إليها التحليل في توصيته، وليست روابط أو مصادر خارجية من الإنترنت.',
       decisionHeading: 'القرار',
@@ -28,18 +32,20 @@
       evaluateTitle: 'قيّم خيارًا واحدًا',
       prioritizeTitle: 'رتّب حسب الأهمية',
       exploreTitle: 'استكشف أفكارًا',
-      navResult: 'النتيجة',
-      navSources: 'الأدلة والمصادر',
       navHistory: 'التحليلات السابقة',
       navNew: 'تحليل جديد'
     },
     en: {
       title: 'Bawsala',
       subtitle: 'Your smart decision-making assistant',
-      langToggleLabel: 'العربية',
+      langToggleLabel: 'AR',
       themeToggleLabelDark: 'Dark mode',
       themeToggleLabelLight: 'Light mode',
       pageTitle: 'Bawsala — Sources',
+      crumbHome: 'Home',
+      crumbResult: 'Result',
+      crumbSources: 'Sources',
+      backResultBtn: 'Back to result',
       sourcesHeading: 'Sources',
       sourcesExplanation: 'This page shows the reasoning and factors the analysis relied on for its recommendation — not external web links or sources.',
       decisionHeading: 'Decision',
@@ -55,8 +61,6 @@
       evaluateTitle: 'Evaluate one option',
       prioritizeTitle: 'Prioritize',
       exploreTitle: 'Explore ideas',
-      navResult: 'Result',
-      navSources: 'Recommendation basis',
       navHistory: 'Previous analyses',
       navNew: 'New analysis'
     }
@@ -81,6 +85,7 @@
   var sourcesFactors = document.getElementById('sources-factors');
   var sourcesRecommendationText = document.getElementById('sources-recommendation-text');
   var sourcesReasons = document.getElementById('sources-reasons');
+  var backResultBtn = document.getElementById('back-result-btn');
 
   function getStoredLang() {
     var stored = localStorage.getItem(STORAGE_LANG_KEY);
@@ -225,6 +230,10 @@
     sourcesSection.classList.remove('is-hidden');
     emptyState.classList.add('is-hidden');
   }
+
+  backResultBtn.addEventListener('click', function () {
+    window.location.href = 'result.html';
+  });
 
   applyTheme(getStoredTheme());
   applyLanguage(getStoredLang());

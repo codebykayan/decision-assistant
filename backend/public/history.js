@@ -11,10 +11,13 @@
     ar: {
       title: 'بوصلة',
       subtitle: 'مساعدك الذكي لاتخاذ القرار',
-      langToggleLabel: 'English',
+      langToggleLabel: 'EN',
       themeToggleLabelDark: 'الوضع الليلي',
       themeToggleLabelLight: 'الوضع النهاري',
       pageTitle: 'بوصلة — التحليلات السابقة',
+      crumbHome: 'الرئيسية',
+      crumbHistory: 'التحليلات السابقة',
+      startNewFromHistory: 'بدء تحليل جديد',
       historyHeading: 'التحليلات السابقة',
       clearAllBtn: 'حذف الكل',
       historyEmpty: 'لا توجد تحليلات محفوظة بعد.',
@@ -27,18 +30,19 @@
       evaluateTitle: 'قيّم خيارًا واحدًا',
       prioritizeTitle: 'رتّب حسب الأهمية',
       exploreTitle: 'استكشف أفكارًا',
-      navResult: 'النتيجة',
-      navSources: 'الأدلة والمصادر',
       navHistory: 'التحليلات السابقة',
       navNew: 'تحليل جديد'
     },
     en: {
       title: 'Bawsala',
       subtitle: 'Your smart decision-making assistant',
-      langToggleLabel: 'العربية',
+      langToggleLabel: 'AR',
       themeToggleLabelDark: 'Dark mode',
       themeToggleLabelLight: 'Light mode',
       pageTitle: 'Bawsala — Previous analyses',
+      crumbHome: 'Home',
+      crumbHistory: 'Previous analyses',
+      startNewFromHistory: 'Start new analysis',
       historyHeading: 'Previous analyses',
       clearAllBtn: 'Clear all',
       historyEmpty: 'No saved analyses yet.',
@@ -51,8 +55,6 @@
       evaluateTitle: 'Evaluate one option',
       prioritizeTitle: 'Prioritize',
       exploreTitle: 'Explore ideas',
-      navResult: 'Result',
-      navSources: 'Recommendation basis',
       navHistory: 'Previous analyses',
       navNew: 'New analysis'
     }
@@ -187,19 +189,36 @@
     var main = document.createElement('div');
     main.className = 'history-item-main';
 
+    var topRow = document.createElement('div');
+    topRow.className = 'history-item-top';
+
+    var typeKey = ANALYSIS_TYPE_LABEL_KEYS[entry.analysisType];
+    var typeLabel = typeKey ? translations[lang][typeKey] : entry.analysisType;
+    var typeBadgeEl = document.createElement('span');
+    typeBadgeEl.className = 'badge';
+    typeBadgeEl.textContent = typeLabel;
+    topRow.appendChild(typeBadgeEl);
+
+    var statusLabel = entry.isMock ? translations[lang].demoBadge : translations[lang].realBadge;
+    var statusBadgeEl = document.createElement('span');
+    statusBadgeEl.className = 'badge';
+    statusBadgeEl.textContent = statusLabel;
+    topRow.appendChild(statusBadgeEl);
+
+    var dateLabel = formatDateTime(entry.savedAt, lang);
+    if (dateLabel) {
+      var dateEl = document.createElement('span');
+      dateEl.className = 'history-item-date';
+      dateEl.textContent = dateLabel;
+      topRow.appendChild(dateEl);
+    }
+
+    main.appendChild(topRow);
+
     var decisionEl = document.createElement('p');
     decisionEl.className = 'history-item-decision';
     decisionEl.textContent = entry.decision;
     main.appendChild(decisionEl);
-
-    var metaEl = document.createElement('p');
-    metaEl.className = 'history-item-meta';
-    var typeKey = ANALYSIS_TYPE_LABEL_KEYS[entry.analysisType];
-    var typeLabel = typeKey ? translations[lang][typeKey] : entry.analysisType;
-    var dateLabel = formatDateTime(entry.savedAt, lang);
-    var statusLabel = entry.isMock ? translations[lang].demoBadge : translations[lang].realBadge;
-    metaEl.textContent = [typeLabel, dateLabel, statusLabel].filter(Boolean).join(' • ');
-    main.appendChild(metaEl);
 
     li.appendChild(main);
 
