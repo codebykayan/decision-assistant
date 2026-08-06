@@ -17,11 +17,12 @@
       resultsHeading: 'النتيجة',
       mockBadge: 'نتيجة تجريبية',
       recommendationHeading: 'التوصية',
-      backHomeBtn: 'العودة للرئيسية',
-      newAnalysisBtn: 'تحليل جديد',
-      previousAnalysesBtn: 'التحليلات السابقة',
       emptyResultText: 'لا توجد نتيجة محفوظة لعرضها. جرّب إجراء تحليل جديد.',
-      noData: 'لا توجد بيانات'
+      noData: 'لا توجد بيانات',
+      navResult: 'النتيجة',
+      navSources: 'الأدلة والمصادر',
+      navHistory: 'التحليلات السابقة',
+      navNew: 'تحليل جديد'
     },
     en: {
       title: 'Bawsala',
@@ -34,11 +35,12 @@
       resultsHeading: 'Result',
       mockBadge: 'Demo result',
       recommendationHeading: 'Recommendation',
-      backHomeBtn: 'Back to home',
-      newAnalysisBtn: 'New analysis',
-      previousAnalysesBtn: 'Previous analyses',
       emptyResultText: 'No saved result to show. Try running a new analysis.',
-      noData: 'No data available'
+      noData: 'No data available',
+      navResult: 'Result',
+      navSources: 'Recommendation basis',
+      navHistory: 'Previous analyses',
+      navNew: 'New analysis'
     }
   };
 
@@ -57,10 +59,6 @@
   var recommendationText = document.getElementById('recommendation-text');
   var recommendationReasons = document.getElementById('recommendation-reasons');
   var advisoryNote = document.getElementById('advisory-note');
-
-  var backHomeBtn = document.getElementById('back-home-btn');
-  var newAnalysisBtn = document.getElementById('new-analysis-btn');
-  var historyBtn = document.getElementById('history-btn');
 
   function getStoredLang() {
     var stored = localStorage.getItem(STORAGE_LANG_KEY);
@@ -247,18 +245,6 @@
     resultsSection.classList.add('is-hidden');
     emptyState.classList.remove('is-hidden');
   }
-
-  backHomeBtn.addEventListener('click', function () {
-    window.location.href = 'index.html';
-  });
-
-  newAnalysisBtn.addEventListener('click', function () {
-    window.location.href = 'index.html';
-  });
-
-  historyBtn.addEventListener('click', function () {
-    window.location.href = 'history.html';
-  });
 
   applyTheme(getStoredTheme());
   applyLanguage(getStoredLang());

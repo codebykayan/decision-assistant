@@ -45,7 +45,10 @@
       errorNeedTwoOptions: 'يرجى إضافة خيارين على الأقل لهذا النوع من التحليل.',
       errorGeneric: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
       errorNetwork: 'تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.',
-      previousAnalysesBtn: 'التحليلات السابقة'
+      navResult: 'النتيجة',
+      navSources: 'الأدلة والمصادر',
+      navHistory: 'التحليلات السابقة',
+      navNew: 'تحليل جديد'
     },
     en: {
       title: 'Bawsala',
@@ -87,7 +90,10 @@
       errorNeedTwoOptions: 'Please add at least two options for this analysis type.',
       errorGeneric: 'Something went wrong. Please try again.',
       errorNetwork: 'Could not reach the server. Check your connection and try again.',
-      previousAnalysesBtn: 'Previous analyses'
+      navResult: 'Result',
+      navSources: 'Recommendation basis',
+      navHistory: 'Previous analyses',
+      navNew: 'New analysis'
     }
   };
 

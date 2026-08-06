@@ -32,6 +32,25 @@
     </nav>
   </header>
 
+  <nav class="app-nav" aria-label="التنقل بين الصفحات">
+    <a href="result.html" class="app-nav-item" aria-current="page">
+      <span class="app-nav-icon" aria-hidden="true">📄</span>
+      <span class="app-nav-label" data-i18n="navResult">النتيجة</span>
+    </a>
+    <a href="sources.html" class="app-nav-item">
+      <span class="app-nav-icon" aria-hidden="true">🔍</span>
+      <span class="app-nav-label" data-i18n="navSources">الأدلة والمصادر</span>
+    </a>
+    <a href="history.html" class="app-nav-item">
+      <span class="app-nav-icon" aria-hidden="true">🕘</span>
+      <span class="app-nav-label" data-i18n="navHistory">التحليلات السابقة</span>
+    </a>
+    <a href="/" class="app-nav-item">
+      <span class="app-nav-icon" aria-hidden="true">➕</span>
+      <span class="app-nav-label" data-i18n="navNew">تحليل جديد</span>
+    </a>
+  </nav>
+
   <main class="page">
     <section class="card results-section is-hidden" id="results-section" aria-live="polite" aria-labelledby="results-heading">
       <div class="results-header">
@@ -55,11 +74,6 @@
       <p data-i18n="emptyResultText">لا توجد نتيجة محفوظة لعرضها. جرّب إجراء تحليل جديد.</p>
     </section>
 
-    <div class="result-actions">
-      <button type="button" id="back-home-btn" class="control-btn" data-i18n="backHomeBtn">العودة للرئيسية</button>
-      <button type="button" id="new-analysis-btn" class="primary-btn" data-i18n="newAnalysisBtn">تحليل جديد</button>
-      <button type="button" id="history-btn" class="control-btn" data-i18n="previousAnalysesBtn">التحليلات السابقة</button>
-    </div>
   </main>
 
   <script src="result.js"></script>

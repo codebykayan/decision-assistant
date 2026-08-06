@@ -32,6 +32,25 @@
     </nav>
   </header>
 
+  <nav class="app-nav" aria-label="التنقل بين الصفحات">
+    <a href="result.html" class="app-nav-item">
+      <span class="app-nav-icon" aria-hidden="true">📄</span>
+      <span class="app-nav-label" data-i18n="navResult">النتيجة</span>
+    </a>
+    <a href="sources.html" class="app-nav-item">
+      <span class="app-nav-icon" aria-hidden="true">🔍</span>
+      <span class="app-nav-label" data-i18n="navSources">الأدلة والمصادر</span>
+    </a>
+    <a href="history.html" class="app-nav-item" aria-current="page">
+      <span class="app-nav-icon" aria-hidden="true">🕘</span>
+      <span class="app-nav-label" data-i18n="navHistory">التحليلات السابقة</span>
+    </a>
+    <a href="/" class="app-nav-item">
+      <span class="app-nav-icon" aria-hidden="true">➕</span>
+      <span class="app-nav-label" data-i18n="navNew">تحليل جديد</span>
+    </a>
+  </nav>
+
   <main class="page">
     <section class="card history-section" aria-labelledby="history-heading">
       <div class="results-header">
@@ -42,9 +61,6 @@
       <ul class="history-list" id="history-list" aria-label="سجل التحليلات"></ul>
     </section>
 
-    <div class="result-actions">
-      <button type="button" id="back-home-btn" class="control-btn" data-i18n="backHomeBtn">العودة للرئيسية</button>
-    </div>
   </main>
 
   <script src="history.js"></script>

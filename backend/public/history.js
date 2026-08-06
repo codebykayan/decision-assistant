@@ -18,7 +18,6 @@
       historyHeading: 'التحليلات السابقة',
       clearAllBtn: 'حذف الكل',
       historyEmpty: 'لا توجد تحليلات محفوظة بعد.',
-      backHomeBtn: 'العودة للرئيسية',
       openBtn: 'فتح',
       deleteBtn: 'حذف',
       realBadge: 'نتيجة حقيقية',
@@ -27,7 +26,11 @@
       compareTitle: 'قارن بين خيارات',
       evaluateTitle: 'قيّم خيارًا واحدًا',
       prioritizeTitle: 'رتّب حسب الأهمية',
-      exploreTitle: 'استكشف أفكارًا'
+      exploreTitle: 'استكشف أفكارًا',
+      navResult: 'النتيجة',
+      navSources: 'الأدلة والمصادر',
+      navHistory: 'التحليلات السابقة',
+      navNew: 'تحليل جديد'
     },
     en: {
       title: 'Bawsala',
@@ -39,7 +42,6 @@
       historyHeading: 'Previous analyses',
       clearAllBtn: 'Clear all',
       historyEmpty: 'No saved analyses yet.',
-      backHomeBtn: 'Back to home',
       openBtn: 'Open',
       deleteBtn: 'Delete',
       realBadge: 'Real result',
@@ -48,7 +50,11 @@
       compareTitle: 'Compare options',
       evaluateTitle: 'Evaluate one option',
       prioritizeTitle: 'Prioritize',
-      exploreTitle: 'Explore ideas'
+      exploreTitle: 'Explore ideas',
+      navResult: 'Result',
+      navSources: 'Recommendation basis',
+      navHistory: 'Previous analyses',
+      navNew: 'New analysis'
     }
   };
 
@@ -67,7 +73,6 @@
   var clearAllBtn = document.getElementById('clear-all-btn');
   var historyEmptyEl = document.getElementById('history-empty');
   var historyListEl = document.getElementById('history-list');
-  var backHomeBtn = document.getElementById('back-home-btn');
 
   function getStoredLang() {
     var stored = localStorage.getItem(STORAGE_LANG_KEY);
@@ -264,10 +269,6 @@
       writeHistory([]);
       renderList();
     }
-  });
-
-  backHomeBtn.addEventListener('click', function () {
-    window.location.href = 'index.html';
   });
 
   applyTheme(getStoredTheme());
