@@ -1,85 +1,130 @@
 # Product Requirements Document (PRD)
 
 ## Project Name
-Bawsala — Decision Assistant
+Bawsala (بوصلة) — AI Decision Assistant
 
 ## Problem Statement
 Many people face daily or life-changing decisions (career, personal, simple financial choices)
 that leave them hesitant, and struggle to objectively organize their thoughts about the pros and
 cons due to emotional bias or lack of time. There is no simple, fast tool that takes the specific
-decision and the specific reason for hesitation, and returns a structured analysis that helps the
-user see the full picture before deciding for themselves.
+decision and the specific reasons for hesitation and returns a structured, AI-generated analysis
+that helps the user see the full picture before deciding for themselves — while keeping the final
+decision, and their data, entirely in their own hands.
 
 ## Target Users
 - Anyone facing a life or career decision who needs a quick, neutral outside perspective.
-- Students and employees hesitating between two options (e.g. accepting a job offer, changing
-  majors, relocating to another city).
+- Students and employees hesitating between two or more options (e.g. accepting a job offer,
+  changing majors, relocating to another city).
+- People who need to rank several competing priorities, or who have a problem/goal in mind but no
+  fixed options yet and want possible solutions to consider.
 - People who want to "unload" their conflicting thoughts and organize them in writing before
-  deciding.
+  deciding, and revisit past decisions later.
 
 ## Objectives
-1. Let the user enter their decision and reason for hesitation in under a minute.
-2. Provide an objective analysis (pros and cons) based specifically on the user's own context,
-   not generic advice.
-3. Provide a brief, practical piece of advice that directly accounts for the stated reason for
-   hesitation.
-4. Preserve the privacy and security of user data during processing.
+1. Let the user describe a decision and get a structured, AI-generated analysis with minimal input
+   effort.
+2. Provide an objective analysis based specifically on the user's own decision, options, and
+   stated hesitation factors — not generic, one-size-fits-all advice.
+3. Support four distinct ways of thinking through a decision (compare, evaluate, prioritize,
+   explore), so the tool fits more than just "yes/no" questions.
+4. Make the reasoning behind every recommendation transparent and inspectable, while being
+   explicit that this reasoning comes from the AI's own analysis — never presented as external,
+   independently-sourced citations.
+5. Preserve the user's privacy: no accounts, no passwords, no server-side storage of decisions or
+   history — everything the user enters stays in their own browser.
+6. Remain usable even when the AI backend is degraded: if the Gemini API is unavailable, the app
+   falls back to a clearly labeled demo result instead of failing the request.
+7. Fully support both Arabic and English, including correct RTL/LTR layout switching and a
+   dark/light theme, on every page.
 
 ## Main Features
-- Simple input form: a "decision" field, an *optional* "options" field (two or more), and a list
-  of "hesitation factors".
-  - Example flow (with options): user writes the decision (e.g. "Should I study Data Science or
-    Cybersecurity?"), lists the options (e.g. Data Science, Cybersecurity), then selects/writes
-    the hesitation factors (e.g. salary, job opportunities, difficulty of study, personal
-    interests, remote work possibility).
-  - Example flow (without options): user writes a single yes/no decision (e.g. "Should I accept
-    this job offer?") and hesitation factors, without listing any alternative options.
-- Four selectable analysis types, chosen by the user before running the analysis:
-  1. **Compare between options** — the existing with-options flow (pros/cons/challenges per
-     option, overall comparison, final recommendation).
-  2. **Evaluate a single option** — the existing without-options flow (pros/cons/challenges of
-     the single decision as stated, final recommendation).
-  3. **Prioritize by importance** — user lists several items (options, tasks, or choices)
-     instead of a single decision; the app ranks them by priority based on the stated
-     hesitation factors, with reasoning for the ranking.
-  4. **Explore ideas/solutions** — user describes a problem or goal without a specific decision
-     or fixed options; the app proposes several possible solutions/options to consider, each
-     with brief pros/cons.
-  - All four types share the same hesitation-factors input and the same evidence-backed
-    recommendation described below.
-- AI-powered analysis (Gemini API):
-  - If options are provided: returns, per option, pros, cons, and potential challenges, plus an
-    overall comparison and a final recommendation with reasoning.
-  - If no options are provided: returns pros and cons of the single decision as stated (a
-    yes/no analysis), plus potential challenges and a final recommendation with reasoning.
-  - In both cases, the app makes clear the final decision remains the user's.
-  - The recommendation is backed by supporting evidence: it names which specific hesitation
-    factor(s) drove the recommendation, and — when the topic calls for it — includes relevant
-    external sources/links (not forced into every result, only when genuinely useful).
-- A compass mascot/illustration as a secondary visual element alongside the compass logo —
-  an original, hand-designed SVG illustration (not a stock or third-party image), to keep the
-  interface lively per the design direction.
-- The interface is not a single-page questionnaire: it's organized into distinct sections
-  (decision, options, hesitation factors, result) that the user can navigate freely rather than
-  being forced through a fixed step-by-step sequence.
-- Interface with a language toggle button (Arabic/English) that switches both direction
-  (RTL/LTR) and text.
-- A visual representation of "balancing" the options.
-- Input validation and clear error handling for the user.
-- Server protection against abuse via rate limiting.
-- A persistent note in the interface that the recommendation is advisory only, and the final
-  decision belongs to the user.
-- A toggle between Dark Mode and Light Mode.
-- Ability to save the chat (history of past decisions and analyses) for later reference.
+
+### Decision input
+- A decision text field (validated server-side, 3–1000 characters).
+- An optional list of "options" (chips, 1–200 characters each, up to 10 items) — required (at
+  least two) when the selected analysis type is **Compare** or **Prioritize**.
+- A list of "hesitation factors" (chips, up to 10 items, 1–100 characters each) shared by all
+  four analysis types.
+
+### Four analysis types
+Selected by the user before running the analysis:
+
+| Analysis type | What it returns |
+|---|---|
+| **Compare between options** | Pros, cons, and potential challenges for each option, an overall comparison between the options, and a final recommendation. |
+| **Evaluate a single option** | Pros, cons, and potential challenges of the single decision as stated, and a final recommendation. |
+| **Prioritize by importance** | Ranks the listed items by priority (1, 2, 3…), with reasoning explaining each rank. |
+| **Explore ideas/solutions** | Proposes 3–5 possible solutions to an open-ended problem or goal, each with its own pros and cons. |
+
+All four types share the same hesitation-factors input and the same recommendation-with-reasoning
+behavior described below.
+
+### AI-powered analysis (Gemini API)
+- The decision, options, and hesitation factors are sent to the backend, which calls Google's
+  Gemini API server-side and enforces a structured JSON response schema.
+- The final recommendation includes reasoning that explicitly names which of the user's stated
+  hesitation factor(s) drove it.
+- The app makes clear, via a persistent note, that the final decision always remains the user's.
+- **Demo fallback:** if the Gemini API key is missing or invalid, the configured model is
+  unavailable, the request quota is exhausted, or the AI response otherwise fails validation, the
+  backend automatically returns a clearly labeled demo result (visibly marked "Demo result" /
+  "نتيجة تجريبية" in the UI) instead of failing the request. The underlying error is never shown
+  to the user.
+
+### Recommendation basis ("Sources") page
+- A dedicated page that shows, for the most recently viewed analysis: the original decision, the
+  selected analysis type, the hesitation factors provided, the recommendation text, and the
+  reasoning behind it.
+- An explicit, persistent note clarifies that this is the analysis's own reasoning and evidence —
+  **not** external web links or citations — and that no external sources are generated by the app.
+
+### Decision history
+- Every completed analysis (real or demo) is automatically saved to the browser's local storage —
+  no account and no server-side storage involved.
+- A history page lists up to the 20 most recent analyses, newest first, each showing its analysis
+  type, whether it was a real or demo result, the date/time, and the decision text.
+- The user can re-open any past analysis (restoring its full result and Sources page), delete a
+  single entry, or clear all history — clearing all requires an explicit confirmation.
+
+### Interface, language, and theme
+- The interface is organized into distinct pages (home/analysis form, result, sources, history)
+  connected by a consistent header and breadcrumb navigation, rather than a single long form.
+- A hand-designed compass-themed SVG illustration is used on the home page (not a stock or
+  third-party image).
+- A language toggle (Arabic/English) switches both visible text and layout direction (RTL/LTR)
+  without a page reload, and the choice persists across pages and sessions.
+- A dark/light mode toggle, also persisted across pages and sessions.
+- A responsive layout that adapts to mobile and desktop screen sizes.
+
+### Validation & error handling
+- All input is validated server-side (required fields, length limits, array-size limits),
+  regardless of any client-side checks.
+- Invalid requests return clear, specific error messages without exposing internal details.
+- Internal errors, stack traces, and raw AI-provider errors are never exposed to the end user.
+
+### Privacy & security
+- A persistent note in the interface that the analysis is advisory only, and the final decision
+  belongs to the user.
+- No accounts, no passwords, and no server-side database — decision history and preferences live
+  only in the user's browser (`localStorage`/`sessionStorage`).
+- The Gemini API key is read only from environment variables on the server and never appears in
+  any frontend file or API response.
+- Server-side rate limiting on the analysis endpoint to prevent abuse of the paid AI API.
+- Secure HTTP headers applied via Helmet.
 
 ## Success Criteria
-- The user can get a full analysis (pros, cons, and challenges — plus an overall comparison and
-  final recommendation when options are provided) within a short time (roughly 15-20 seconds on
+- The user can get a full analysis (pros, cons, and challenges — plus a comparison when
+  applicable — and a final recommendation) within a short time (roughly 15–20 seconds on
   average), while prioritizing analysis quality and genuine relevance to the user's context over
   raw speed whenever the two are in tension.
-- The analysis is genuinely tied to the specific decision and reason entered (not repeated
-  generic text).
-- No API key or sensitive data is ever exposed in the frontend or source code.
+- The analysis is genuinely tied to the specific decision, options, and hesitation factors
+  entered — not repeated generic text.
+- If the AI service is unavailable for any reason, the user still receives a usable, clearly
+  labeled demo result rather than an error.
+- The Sources page never presents fabricated external citations — only the AI's own reasoning,
+  clearly labeled as such.
+- No API key or sensitive data is ever exposed in the frontend, source code, or API responses.
 - The app runs locally without errors after following the README installation steps.
-- Language switching works without a page reload and preserves entered data.
+- Language and theme switching work without a page reload, preserve entered form data, and persist
+  across all four pages.
 - The app passes every point in SECURITY_RULES.md during code review.
