@@ -13,6 +13,12 @@ picture, not to decide for you. Every analysis (real or demo) is saved automatic
 browser's local storage so you can revisit it later; nothing is stored on a server or tied to an
 account.
 
+## Project Preview
+
+![Bawsala Home Page](screenshots/bawsala-home.png)
+
+
+
 ## Project Structure
 ```
 decision-helper-app/
