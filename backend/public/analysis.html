@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوصلة — تحليل القرار</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="analysis" data-active-nav="analysis">
+  <header class="site-header">
+    <a href="index.html" class="brand-link" aria-label="بوصلة" data-i18n-aria-label="title">
+      <svg class="brand-logo" viewBox="0 0 30 30" aria-hidden="true">
+        <circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="M15 6 L18 15 L15 24 L12 15 Z" fill="currentColor"></path>
+      </svg>
+      <span class="wordmark" data-i18n="title">بوصلة</span>
+    </a>
+
+    <div class="nav-group">
+      <nav class="nav-pill" aria-label="التنقل الرئيسي" data-i18n-aria-label="mainNavAriaLabel">
+        <a href="index.html" class="nav-pill-item" data-nav-key="home" data-i18n="navHome">الرئيسية</a>
+        <a href="analysis.html" class="nav-pill-item" data-nav-key="analysis" data-i18n="navAnalysis">تحليل جديد</a>
+        <a href="history.html" class="nav-pill-item" data-nav-key="history" data-i18n="navHistory">السجل</a>
+      </nav>
+
+      <span class="header-divider" aria-hidden="true"></span>
+
+      <div class="header-icon-group">
+        <button id="lang-toggle" type="button" class="btn-icon" aria-label="تبديل اللغة" data-i18n-aria-label="langToggleAriaLabel">
+          <span data-i18n="langToggleLabel">EN</span>
+        </button>
+        <button id="theme-toggle" type="button" class="btn-icon" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري" data-i18n-aria-label="themeToggleAriaLabel">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="sr-only" data-i18n="themeToggleLabel">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page page-fade">
+    <section class="analysis-hero">
+      <div class="analysis-hero-text">
+        <span class="hero-kicker" data-i18n="heroKicker">مرحبًا بك في بوصلة 👋</span>
+        <h1 class="hero-title" data-i18n="heroTitle">اجعل الذكاء الاصطناعي يرتّب أفكارك قبل أن تقرر</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">صف قرارك، وساعدك الذكاء الاصطناعي على رؤية خياراتك بوضوح.</p>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 200 200" role="img">
+          <circle cx="100" cy="100" r="92" fill="var(--color-surface-alt)"></circle>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="var(--color-accent)" stroke-width="2" opacity="0.5"></circle>
+          <circle cx="100" cy="100" r="52" fill="none" stroke="var(--color-accent)" stroke-width="1.4" opacity="0.35"></circle>
+          <path d="M100 46 L118 100 L100 154 L82 100 Z" fill="var(--color-accent)"></path>
+          <circle cx="100" cy="100" r="7" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-width="2"></circle>
+        </svg>
+      </div>
+    </section>
+
+    <h1 class="page-title" data-i18n="analysisPageTitle">تحليل القرار</h1>
+    <p class="page-subtitle" data-i18n="analysisPageSubtitle">تأكد من نوع القرار، ثم صف تفاصيله لنبدأ التحليل.</p>
+
+    <div>
+      <h2 class="section-heading" data-i18n="chooseTypeLabel">اختر نوع القرار</h2>
+      <div class="type-grid" id="type-grid" role="group" aria-label="نوع التحليل" data-i18n-aria-label="decisionTypeGroupLabel">
+        <button type="button" class="type-card" data-type="compare" aria-pressed="false">
+          <div class="type-icon-wrap" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="11" y="2" width="7" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect></svg>
+          </div>
+          <span class="type-title" data-i18n="typeCompareTitle">مقارنة خيارات</span>
+          <span class="type-desc" data-i18n="typeCompareDesc">قارن بين خيارين أو أكثر</span>
+        </button>
+        <button type="button" class="type-card" data-type="yesno" aria-pressed="false">
+          <div class="type-icon-wrap" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M4 10l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+          <span class="type-title" data-i18n="typeYesNoTitle">قرار نعم / لا</span>
+          <span class="type-desc" data-i18n="typeYesNoDesc">قيّم قرارًا واحدًا</span>
+        </button>
+        <button type="button" class="type-card" data-type="prioritize" aria-pressed="false">
+          <div class="type-icon-wrap" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="2.4" rx="1.2" fill="currentColor"></rect><rect x="2" y="9" width="11" height="2.4" rx="1.2" fill="currentColor"></rect><rect x="2" y="14" width="6" height="2.4" rx="1.2" fill="currentColor"></rect></svg>
+          </div>
+          <span class="type-title" data-i18n="typePrioritizeTitle">ترتيب أولويات</span>
+          <span class="type-desc" data-i18n="typePrioritizeDesc">رتّب عدة خيارات</span>
+        </button>
+        <button type="button" class="type-card" data-type="explore" aria-pressed="false">
+          <div class="type-icon-wrap" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 2a5.5 5.5 0 00-3 10.1V14a1 1 0 001 1h4a1 1 0 001-1v-1.9A5.5 5.5 0 0010 2z" fill="none" stroke="currentColor" stroke-width="1.5"></path><path d="M8 17.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+          </div>
+          <span class="type-title" data-i18n="typeExploreTitle">استكشاف حلول</span>
+          <span class="type-desc" data-i18n="typeExploreDesc">اكتشف حلولًا ممكنة</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="input-card">
+
+      <!-- COMPARE -->
+      <div class="form-col" id="form-compare">
+        <h2 class="input-heading" data-i18n="cmpQuestionLabel">سؤال القرار</h2>
+        <input type="text" id="cmp-question" class="text-input" maxlength="1000" data-i18n-placeholder="cmpQuestionPlaceholder" placeholder="ما الذي تحاول الاختيار بينه؟">
+        <div class="options-grid" id="cmp-options"></div>
+        <button type="button" id="cmp-add-option" class="add-row-btn" data-i18n="addOption">+ إضافة خيار</button>
+      </div>
+
+      <!-- YES / NO -->
+      <div class="form-col is-hidden" id="form-yesno">
+        <h2 class="input-heading" data-i18n="ynQuestionLabel">ما القرار الذي تفكر في اتخاذه؟</h2>
+        <textarea id="yn-question" class="textarea" maxlength="1000" data-i18n-placeholder="ynQuestionPlaceholder" placeholder="مثال: هل أقبل عرض العمل الجديد؟"></textarea>
+        <label class="field-label" for="yn-hesitation" data-i18n="ynHesitationLabel">ما الذي يجعلك مترددًا؟ (اختياري)</label>
+        <textarea id="yn-hesitation" class="small-textarea" maxlength="300" data-i18n-placeholder="ynHesitationPlaceholder" placeholder="اذكر العوامل التي تجعل القرار صعبًا عليك..."></textarea>
+        <div class="yesno-row">
+          <div class="yn-side yes">
+            <span class="side-glyph" data-i18n="ynYes">نعم</span>
+            <span class="side-hint" data-i18n="ynSideHint">سيقيّم الذكاء الاصطناعي هذا الجانب</span>
+          </div>
+          <div class="yn-side no">
+            <span class="side-glyph" data-i18n="ynNo">لا</span>
+            <span class="side-hint" data-i18n="ynSideHint">سيقيّم الذكاء الاصطناعي هذا الجانب</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIORITIZE -->
+      <div class="form-col is-hidden" id="form-prioritize">
+        <h2 class="input-heading" data-i18n="prQuestionLabel">ما الذي تريد ترتيب أولوياته؟</h2>
+        <input type="text" id="pr-topic" class="text-input" maxlength="1000" data-i18n-placeholder="prTopicPlaceholder" placeholder="مثال: مشاريع الفصل الدراسي (اختياري)">
+        <span class="field-hint" data-i18n="prOrderHint">الترتيب الذي تكتبه لا يحدد النتيجة — سيقوم الذكاء الاصطناعي بالترتيب النهائي.</span>
+        <div class="rank-list" id="pr-items"></div>
+        <button type="button" id="pr-add-item" class="add-row-btn" data-i18n="addItem">+ إضافة عنصر</button>
+      </div>
+
+      <!-- EXPLORE -->
+      <div class="form-col is-hidden" id="form-explore">
+        <h2 class="input-heading" data-i18n="exProblemLabel">صف المشكلة</h2>
+        <textarea id="ex-problem" class="textarea" maxlength="1000" data-i18n-placeholder="exProblemPlaceholder" placeholder="اشرح الموقف الذي تحاول إيجاد حل له..."></textarea>
+        <div class="two-col">
+          <div class="sub-field">
+            <label class="field-label" for="ex-goal" data-i18n="exGoalLabel">الهدف (اختياري)</label>
+            <textarea id="ex-goal" class="small-textarea" maxlength="300" data-i18n-placeholder="exGoalPlaceholder" placeholder="ما النتيجة التي تريد الوصول إليها؟"></textarea>
+          </div>
+          <div class="sub-field">
+            <label class="field-label" for="ex-constraints" data-i18n="exConstraintsLabel">القيود (اختياري)</label>
+            <textarea id="ex-constraints" class="small-textarea" maxlength="300" data-i18n-placeholder="exConstraintsPlaceholder" placeholder="هل توجد ميزانية، وقت، موارد، أو شروط معينة؟"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button type="button" id="analyze-btn" class="primary-btn">
+          <span class="btn-spinner" id="btn-spinner" hidden aria-hidden="true"></span>
+          <span id="analyze-btn-label" data-i18n="analyzeCta">حلّل الآن</span>
+        </button>
+      </div>
+      <div class="error-box is-hidden" id="error-box" role="alert"></div>
+    </div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="analysis.js"></script>
+</body>
+</html>

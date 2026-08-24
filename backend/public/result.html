@@ -6,75 +6,77 @@
   <title>بوصلة — النتيجة</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="result" data-active-nav="analysis">
   <header class="site-header">
-    <div class="brand">
-      <svg class="brand-logo" viewBox="0 0 48 48" role="img" aria-labelledby="logoTitle">
-        <title id="logoTitle">شعار بوصلة</title>
-        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" />
-        <circle cx="24" cy="24" r="2.5" fill="currentColor" />
-        <polygon points="24,9 28,24 24,22 20,24" fill="currentColor" />
-        <polygon points="24,39 28,24 24,26 20,24" fill="currentColor" opacity="0.45" />
+    <a href="index.html" class="brand-link" aria-label="بوصلة" data-i18n-aria-label="title">
+      <svg class="brand-logo" viewBox="0 0 30 30" aria-hidden="true">
+        <circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="M15 6 L18 15 L15 24 L12 15 Z" fill="currentColor"></path>
       </svg>
-      <div class="brand-text">
-        <h1 class="brand-title" data-i18n="title">بوصلة</h1>
-        <p class="brand-subtitle" data-i18n="subtitle">مساعدك الذكي لاتخاذ القرار</p>
+      <span class="wordmark" data-i18n="title">بوصلة</span>
+    </a>
+
+    <div class="nav-group">
+      <nav class="nav-pill" aria-label="التنقل الرئيسي" data-i18n-aria-label="mainNavAriaLabel">
+        <a href="index.html" class="nav-pill-item" data-nav-key="home" data-i18n="navHome">الرئيسية</a>
+        <a href="analysis.html" class="nav-pill-item" data-nav-key="analysis" data-i18n="navAnalysis">تحليل جديد</a>
+        <a href="history.html" class="nav-pill-item" data-nav-key="history" data-i18n="navHistory">السجل</a>
+      </nav>
+
+      <span class="header-divider" aria-hidden="true"></span>
+
+      <div class="header-icon-group">
+        <button id="lang-toggle" type="button" class="btn-icon" aria-label="تبديل اللغة" data-i18n-aria-label="langToggleAriaLabel">
+          <span data-i18n="langToggleLabel">EN</span>
+        </button>
+        <button id="theme-toggle" type="button" class="btn-icon" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري" data-i18n-aria-label="themeToggleAriaLabel">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="sr-only" data-i18n="themeToggleLabel">الوضع الليلي</span>
+        </button>
       </div>
     </div>
-    <nav class="header-controls" aria-label="إعدادات الواجهة">
-      <a href="/" class="btn-nav-primary">
-        <span aria-hidden="true">＋</span>
-        <span data-i18n="navNew">تحليل جديد</span>
-      </a>
-      <a href="history.html" class="control-btn">
-        <span data-i18n="navHistory">التحليلات السابقة</span>
-      </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <button id="lang-toggle" type="button" class="btn-icon" aria-label="تبديل اللغة">
-        <span data-i18n="langToggleLabel">EN</span>
-      </button>
-      <button id="theme-toggle" type="button" class="btn-icon" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
-        <span class="theme-icon" aria-hidden="true">🌙</span>
-        <span class="sr-only" data-i18n="themeToggleLabel">الوضع الليلي</span>
-      </button>
-    </nav>
   </header>
 
-  <nav class="breadcrumb" aria-label="مسار التنقل">
-    <a href="/" class="breadcrumb-link" data-i18n="crumbHome">الرئيسية</a>
-    <span class="breadcrumb-sep" aria-hidden="true">/</span>
-    <span class="breadcrumb-current" aria-current="page" data-i18n="crumbResult">النتيجة</span>
-  </nav>
-
   <main class="page">
-    <section class="card results-section is-hidden" id="results-section" aria-live="polite" aria-labelledby="results-heading">
-      <div class="results-header">
-        <div class="result-actions-row">
-          <span class="badge" id="type-badge" hidden></span>
-          <span class="mock-badge" id="mock-badge" hidden data-i18n="mockBadge">نتيجة تجريبية</span>
+    <section class="page-fade is-hidden" id="results-section" aria-live="polite">
+      <div class="result-header">
+        <div class="result-header-main">
+          <span class="badge" id="type-badge"></span>
+          <h1 class="page-title" id="result-title"></h1>
+          <span class="result-meta" id="result-meta"></span>
         </div>
-        <a href="sources.html" class="control-btn" data-i18n="navSources">الأدلة والمصادر</a>
+        <span class="mock-badge" id="mock-badge" hidden data-i18n="demoBadge">نتيجة تجريبية</span>
       </div>
-      <h2 id="results-heading" class="section-heading" data-i18n="resultsHeading">النتيجة</h2>
-      <p class="field-label" data-i18n="decisionHeading">القرار</p>
-      <p class="results-decision" id="results-decision"></p>
-      <p class="results-summary" id="results-summary"></p>
-      <div class="recommendation-block">
-        <h3 class="results-subheading" data-i18n="recommendationHeading">التوصية</h3>
-        <p id="recommendation-text"></p>
-        <ul id="recommendation-reasons"></ul>
+
+      <div class="summary-card">
+        <h3 data-i18n="summaryLabel">ملخص القرار</h3>
+        <p id="result-summary"></p>
       </div>
-      <div class="results-list" id="results-list"></div>
-      <p class="results-comparison is-hidden" id="results-comparison"></p>
+
+      <div class="action-row">
+        <a href="sources.html" class="secondary-btn" data-i18n="viewSources">أساس التوصية</a>
+        <button type="button" id="save-btn" class="secondary-btn"></button>
+        <button type="button" id="export-btn" class="secondary-btn" data-i18n="exportShare">تصدير / مشاركة</button>
+        <a href="analysis.html" class="secondary-btn" data-i18n="rerun">إعادة التحليل</a>
+      </div>
+
+      <div class="recommend-card">
+        <span class="recommend-label" data-i18n="recommendationLabel">التوصية</span>
+        <h2 class="recommend-title" id="recommend-title"></h2>
+        <p class="recommend-reason" id="recommend-reason"></p>
+      </div>
+
+      <div id="result-sections"></div>
+
       <p class="advisory-note" id="advisory-note"></p>
     </section>
 
     <section class="card empty-state is-hidden" id="empty-state">
       <p data-i18n="emptyResultText">لا توجد نتيجة محفوظة لعرضها. جرّب إجراء تحليل جديد.</p>
     </section>
-
   </main>
 
+  <script src="common.js"></script>
   <script src="result.js"></script>
 </body>
 </html>

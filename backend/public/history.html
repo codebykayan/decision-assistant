@@ -6,63 +6,55 @@
   <title>بوصلة — التحليلات السابقة</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="history" data-active-nav="history">
   <header class="site-header">
-    <div class="brand">
-      <svg class="brand-logo" viewBox="0 0 48 48" role="img" aria-labelledby="logoTitle">
-        <title id="logoTitle">شعار بوصلة</title>
-        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" />
-        <circle cx="24" cy="24" r="2.5" fill="currentColor" />
-        <polygon points="24,9 28,24 24,22 20,24" fill="currentColor" />
-        <polygon points="24,39 28,24 24,26 20,24" fill="currentColor" opacity="0.45" />
+    <a href="index.html" class="brand-link" aria-label="بوصلة" data-i18n-aria-label="title">
+      <svg class="brand-logo" viewBox="0 0 30 30" aria-hidden="true">
+        <circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="M15 6 L18 15 L15 24 L12 15 Z" fill="currentColor"></path>
       </svg>
-      <div class="brand-text">
-        <h1 class="brand-title" data-i18n="title">بوصلة</h1>
-        <p class="brand-subtitle" data-i18n="subtitle">مساعدك الذكي لاتخاذ القرار</p>
+      <span class="wordmark" data-i18n="title">بوصلة</span>
+    </a>
+
+    <div class="nav-group">
+      <nav class="nav-pill" aria-label="التنقل الرئيسي" data-i18n-aria-label="mainNavAriaLabel">
+        <a href="index.html" class="nav-pill-item" data-nav-key="home" data-i18n="navHome">الرئيسية</a>
+        <a href="analysis.html" class="nav-pill-item" data-nav-key="analysis" data-i18n="navAnalysis">تحليل جديد</a>
+        <a href="history.html" class="nav-pill-item" data-nav-key="history" data-i18n="navHistory">السجل</a>
+      </nav>
+
+      <span class="header-divider" aria-hidden="true"></span>
+
+      <div class="header-icon-group">
+        <button id="lang-toggle" type="button" class="btn-icon" aria-label="تبديل اللغة" data-i18n-aria-label="langToggleAriaLabel">
+          <span data-i18n="langToggleLabel">EN</span>
+        </button>
+        <button id="theme-toggle" type="button" class="btn-icon" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري" data-i18n-aria-label="themeToggleAriaLabel">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="sr-only" data-i18n="themeToggleLabel">الوضع الليلي</span>
+        </button>
       </div>
     </div>
-    <nav class="header-controls" aria-label="إعدادات الواجهة">
-      <a href="/" class="btn-nav-primary">
-        <span aria-hidden="true">＋</span>
-        <span data-i18n="navNew">تحليل جديد</span>
-      </a>
-      <a href="history.html" class="control-btn">
-        <span data-i18n="navHistory">التحليلات السابقة</span>
-      </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <button id="lang-toggle" type="button" class="btn-icon" aria-label="تبديل اللغة">
-        <span data-i18n="langToggleLabel">EN</span>
-      </button>
-      <button id="theme-toggle" type="button" class="btn-icon" aria-pressed="false" aria-label="تبديل الوضع الليلي والنهاري">
-        <span class="theme-icon" aria-hidden="true">🌙</span>
-        <span class="sr-only" data-i18n="themeToggleLabel">الوضع الليلي</span>
-      </button>
-    </nav>
   </header>
 
-  <nav class="breadcrumb" aria-label="مسار التنقل">
-    <a href="/" class="breadcrumb-link" data-i18n="crumbHome">الرئيسية</a>
-    <span class="breadcrumb-sep" aria-hidden="true">/</span>
-    <span class="breadcrumb-current" aria-current="page" data-i18n="crumbHistory">التحليلات السابقة</span>
-  </nav>
+  <main class="page page-fade">
+    <h1 class="page-title" data-i18n="historyTitle">التحليلات السابقة</h1>
+    <p class="page-subtitle" data-i18n="historySubtitle">عرض ومتابعة القرارات التي قمت بتحليلها من قبل.</p>
 
-  <main class="page">
-    <a href="/" class="new-analysis-callout">
-      <span aria-hidden="true">＋</span>
+    <a href="analysis.html" class="new-analysis-callout">
+      <svg width="17" height="17" viewBox="0 0 15 15" aria-hidden="true"><path d="M7.5 1v13M1 7.5h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
       <span data-i18n="startNewFromHistory">بدء تحليل جديد</span>
     </a>
 
-    <section class="card history-section" aria-labelledby="history-heading">
-      <div class="results-header">
-        <h2 id="history-heading" class="section-heading" data-i18n="historyHeading">التحليلات السابقة</h2>
-        <button type="button" id="clear-all-btn" class="control-btn" data-i18n="clearAllBtn">حذف الكل</button>
-      </div>
-      <p class="field-hint is-hidden" id="history-empty" data-i18n="historyEmpty">لا توجد تحليلات محفوظة بعد.</p>
-      <ul class="history-list" id="history-list" aria-label="سجل التحليلات"></ul>
-    </section>
+    <div class="history-toolbar">
+      <button type="button" id="clear-all-btn" class="control-btn" data-i18n="clearAllBtn">حذف الكل</button>
+    </div>
 
+    <p class="field-hint is-hidden" id="history-empty" data-i18n="historyEmpty">لا توجد تحليلات محفوظة بعد.</p>
+    <ul class="history-list" id="history-list" aria-label="سجل التحليلات"></ul>
   </main>
 
+  <script src="common.js"></script>
   <script src="history.js"></script>
 </body>
 </html>

@@ -28,7 +28,7 @@ const MAX_FACTORS = 10;
 const OPTION_MIN_LENGTH = 1;
 const OPTION_MAX_LENGTH = 200;
 const FACTOR_MIN_LENGTH = 1;
-const FACTOR_MAX_LENGTH = 100;
+const FACTOR_MAX_LENGTH = 300;
 
 app.use(helmet());
 app.use(express.json({ limit: '10kb' }));
